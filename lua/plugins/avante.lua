@@ -5,6 +5,19 @@ end
 
 return {
   {
+    "mfussenegger/nvim-lint",
+    optional = true,
+    opts = {
+      linters = {
+        ["markdownlint-cli2"] = {
+          condition = function()
+            return not vim.bo.filetype:find("Avante", 1, true)
+          end,
+        },
+      },
+    },
+  },
+  {
     "yetone/avante.nvim",
     -- LazyVim's default `make` needs cargo; download release libs instead.
     build = "bash ./build.sh 0.5.0",
